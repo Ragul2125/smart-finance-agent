@@ -23,3 +23,17 @@
 {"level":"info","message":"📊 Health check: http://localhost:5000/health","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
 {"level":"info","message":"🔐 Auth API:     http://localhost:5000/api/auth","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
 {"level":"info","message":"💰 Finance API:  http://localhost:5000/api/finance","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
+{"level":"info","message":"Incoming Request: GET /api/finance/agent/stream","reqId":"03831e4d-20f6-424e-8cf9-a9c8baf1a307","service":"smart-finance-api","timestamp":"2026-04-28 20:19:13"}
+{"level":"info","message":"Incoming Request: GET /api/finance/agent/stream","reqId":"2840921f-bafd-4b9e-99dc-b580d7deb9e0","service":"smart-finance-api","timestamp":"2026-04-28 20:19:54"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/spending","reqId":"d99302d5-c915-4cbf-bc7e-4822cf83d90e","service":"smart-finance-api","timestamp":"2026-04-28 20:20:49"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/subscriptions","reqId":"fea8776f-574f-4c23-b6e2-e064e42fddbe","service":"smart-finance-api","timestamp":"2026-04-28 20:20:49"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/spending","reqId":"0d271976-57a8-4b8f-9417-0f921cbf36ad","service":"smart-finance-api","timestamp":"2026-04-28 20:20:49"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/subscriptions","reqId":"246976ee-ddc9-4b29-aaba-f39ae0c066e7","service":"smart-finance-api","timestamp":"2026-04-28 20:20:49"}
+{"level":"info","message":"Incoming Request: GET /api/finance/spending","reqId":"9ce1a3ff-ad78-4457-a8d2-be6a8330c25e","service":"smart-finance-api","timestamp":"2026-04-28 20:20:49"}
+{"level":"info","message":"Incoming Request: GET /api/finance/subscriptions","reqId":"fe84a91d-997f-4e78-bc91-a598cf1d9b13","service":"smart-finance-api","timestamp":"2026-04-28 20:20:50"}
+{"level":"info","message":"Incoming Request: GET /api/finance/spending","reqId":"bf792d73-1802-43f3-a920-727888ce7e55","service":"smart-finance-api","timestamp":"2026-04-28 20:20:53"}
+{"level":"info","message":"Incoming Request: GET /api/finance/subscriptions","reqId":"a34a3533-8521-4ce8-b5e8-b798407aba2d","service":"smart-finance-api","timestamp":"2026-04-28 20:20:53"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"e1ae2ac4-01c8-408e-a681-94ade488b656","service":"smart-finance-api","timestamp":"2026-04-28 20:20:57"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"d09f111e-efa9-4aac-9aad-000f6a12850d","service":"smart-finance-api","timestamp":"2026-04-28 20:20:57"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"402a1a1b-5fb9-4c23-a00e-855c4ccc04a4","service":"smart-finance-api","timestamp":"2026-04-28 20:20:57"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"4657c27b-969f-40af-b1e5-5a4c6ed01599","service":"smart-finance-api","timestamp":"2026-04-28 20:20:58"}

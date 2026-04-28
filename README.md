@@ -4,37 +4,37 @@
 
 ---
 
-## 🏗️ Architecture Overview
+## 🛡️ Enterprise Concepts Implemented
 
-```
-User Browser (Next.js)
-       │
-       ▼
-Backend API (Express.js)  ──────►  MCP Server (7 Tools)
-       │                                    │
-       ▼                                    ▼
-MongoDB Atlas ◄──────────────── Tool Outputs
-       │
-       ▼
-MongoDB Atlas Vector Search (RAG)
-```
+### 1. LangGraph ReAct Agent
+Instead of manual intent matching, the backend uses `@langchain/langgraph` to instantiate a **ReAct** (Reasoning + Acting) agent that autonomously determines which MCP tools to call based on the user's financial queries.
+
+### 2. Output Guardrails
+The agent is protected by a semantic guardrail layer (`applyGuardrails()`) that scans the LLM output for forbidden phrases (e.g., "get rich quick", "guaranteed return") and strictly enforces professional financial disclaimers before presenting advice to the user.
+
+### 3. Deep Observability & Tracing
+- **Logging**: Implemented `winston` for robust structured file logging (`combined.log`, `error.log`).
+- **Tracing**: Added `express-request-id` to tag and trace API interactions end-to-end.
+- **Agent Observability**: Ready for LangSmith integration (`LANGCHAIN_TRACING_V2=true`) to visualize deep agent cognitive traces.
+
+### 4. Testing Suite
+Robust automated testing utilizing **Jest** (with experimental VM modules for ES Module compatibility) for isolated MCP tool business logic and **Supertest** for secure integration testing of the Express backend.
+
+---
 
 ## 🏗️ Architecture Diagram
 
-
 ![Smart Finance Agent Architecture](./architecture.png)
 
+---
 
-### MCP Flow Example
-When user asks: *"Where is my money leaking?"*
+## 🧠 How RAG Works
 
-```
-1. transaction_reader_tool   → Parse & store CSV transactions
-2. subscription_detector_tool → Detect Netflix, Spotify, etc.
-3. spending_analyzer_tool    → Analyze spending patterns
-4. rag_retriever_tool        → Fetch relevant finance docs
-5. finance_chat_tool         → Generate natural language answer
-```
+1. **Ingestion** (one-time): Finance docs are split into chunks → embedded using Google's `text-embedding-004` model → stored in MongoDB Atlas Vector Search
+
+2. **Retrieval** (every chat): User question → embedded with `text-embedding-004` → vector similarity search → top 5 relevant chunks retrieved
+
+3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini 2.5 Flash → personalized answer
 
 ---
 
@@ -50,56 +50,15 @@ When user asks: *"Where is my money leaking?"*
 | 6 | `rag_retriever_tool` | Vector search over finance knowledge base |
 | 7 | `finance_chat_tool` | Combine all outputs → natural AI response |
 
----
+### MCP Flow Example
+When user asks: *"Where is my money leaking?"*
 
-## 📁 Project Structure
-
-```
-smart-finance-agent/
-├── frontend/                    # Next.js 14 App Router
-│   ├── app/
-│   │   ├── (app)/               # Protected routes (with sidebar)
-│   │   │   ├── dashboard/       # Main dashboard with charts
-│   │   │   ├── upload/          # CSV upload page
-│   │   │   ├── insights/        # Spending insights + subscriptions
-│   │   │   ├── chat/            # AI chat interface
-│   │   │   └── settings/        # User profile settings
-│   │   ├── login/               # Login page
-│   │   ├── register/            # Register page
-│   │   └── layout.js
-│   ├── components/              # Reusable UI components
-│   └── lib/                     # API client + utilities
-│
-├── backend/                     # Express.js REST API
-│   ├── server.js                # Main server entry point
-│   ├── routes/                  # auth.js, finance.js
-│   ├── controllers/             # authController, financeController
-│   ├── models/                  # User, Transaction (Mongoose)
-│   ├── middleware/              # auth.js, errorHandler.js
-│   ├── config/                  # db.js (MongoDB connection)
-│   └── utils/                   # ingest_documents.js (RAG setup)
-│
-├── mcp-server/                  # MCP Server (7 tools)
-│   ├── server.js                # MCP server entry point
-│   └── tools/
-│       ├── transaction_reader_tool.js
-│       ├── subscription_detector_tool.js
-│       ├── spending_analyzer_tool.js
-│       ├── budget_planner_tool.js
-│       ├── investment_advisor_tool.js
-│       ├── rag_retriever_tool.js
-│       └── finance_chat_tool.js
-│
-├── data/
-│   ├── sample_transactions.csv  # Sample data for testing
-│   └── docs/                    # Finance knowledge base
-│       ├── budgeting.txt
-│       ├── sip_guide.txt
-│       └── tax_saving.txt
-│
-├── .env.example                 # Environment variables template
-├── .gitignore                   # Git ignore rules
-└── README.md
+```text
+1. transaction_reader_tool   → Parse & store CSV transactions
+2. subscription_detector_tool → Detect Netflix, Spotify, etc.
+3. spending_analyzer_tool    → Analyze spending patterns
+4. rag_retriever_tool        → Fetch relevant finance docs
+5. finance_chat_tool         → Generate natural language answer
 ```
 
 ---
@@ -130,7 +89,7 @@ cp .env.example .env
 
 # Fill in your values:
 # - MONGODB_URI (from MongoDB Atlas)
-# - OPENAI_API_KEY
+# - GEMINI_API_KEY
 # - JWT_SECRET (any random string)
 ```
 
@@ -202,6 +161,83 @@ Visit [http://localhost:3000](http://localhost:3000)
 
 ---
 
+## 📁 Project Structure
+
+```text
+smart-finance-agent/
+├── frontend/                    # Next.js 14 App Router
+│   ├── app/
+│   │   ├── (app)/               # Protected routes (with sidebar)
+│   │   │   ├── dashboard/       # Main dashboard with charts
+│   │   │   ├── upload/          # CSV upload page
+│   │   │   ├── insights/        # Spending insights + subscriptions
+│   │   │   ├── chat/            # AI chat interface
+│   │   │   └── settings/        # User profile settings
+│   │   ├── login/               # Login page
+│   │   ├── register/            # Register page
+│   │   └── layout.js
+│   ├── components/              # Reusable UI components
+│   └── lib/                     # API client + utilities
+│
+├── backend/                     # Express.js REST API
+│   ├── __tests__/               # Integration tests (Supertest)
+│   │   └── health.test.js
+│   ├── logs/                    # Structured logs (Winston)
+│   │   ├── combined.log
+│   │   └── error.log
+│   ├── server.js                # Main server entry point
+│   ├── routes/                  # auth.js, finance.js
+│   ├── controllers/             # authController, financeController
+│   ├── agent/                   # LangGraph agent (financeAgent.js)
+│   ├── models/                  # User, Transaction (Mongoose)
+│   ├── middleware/              # auth.js, errorHandler.js
+│   ├── config/                  # db.js (MongoDB connection)
+│   └── utils/                   
+│       ├── ingest_documents.js  # RAG setup
+│       └── logger.js            # Winston logger config
+│
+├── mcp-server/                  # MCP Server (7 tools)
+│   ├── __tests__/               # Unit tests (Jest)
+│   │   ├── budget_planner_tool.test.js
+│   │   ├── spending_analyzer_tool.test.js
+│   │   └── subscription_detector_tool.test.js
+│   ├── server.js                # MCP server entry point
+│   └── tools/
+│       ├── transaction_reader_tool.js
+│       ├── subscription_detector_tool.js
+│       ├── spending_analyzer_tool.js
+│       ├── budget_planner_tool.js
+│       ├── investment_advisor_tool.js
+│       ├── rag_retriever_tool.js
+│       └── finance_chat_tool.js
+│
+├── data/
+│   ├── sample_transactions.csv  # Sample data for testing
+│   └── docs/                    # Finance knowledge base
+│       ├── budgeting.txt
+│       ├── sip_guide.txt
+│       └── tax_saving.txt
+│
+├── .env.example                 # Environment variables template
+├── .gitignore                   # Git ignore rules
+└── README.md
+```
+
+---
+
+## 📦 Tech Stack
+
+- **Frontend**: Next.js 14, Tailwind CSS, Recharts
+- **Backend**: Node.js, Express.js
+- **MCP**: @modelcontextprotocol/sdk
+- **AI**: Google Gemini 2.5 Flash + text-embedding-004
+- **RAG**: LangChain JS
+- **Database**: MongoDB Atlas
+- **Vector DB**: MongoDB Atlas Vector Search
+- **Auth**: JWT + bcrypt
+
+---
+
 ## 🔑 Environment Variables
 
 | Variable | Description |
@@ -216,7 +252,9 @@ Visit [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 🗄️ MongoDB Collections
+## 🗄️ MongoDB Collections & API Endpoints
+
+### MongoDB Collections
 
 | Collection | Purpose |
 |------------|---------|
@@ -227,20 +265,18 @@ Visit [http://localhost:3000](http://localhost:3000)
 | `chathistories` | AI conversation history |
 | `knowledge_vectors` | RAG embeddings (Vector Search) |
 
----
+### API Endpoints
 
-## 🤖 API Endpoints
-
-### Auth
-```
+**Auth**
+```text
 POST /api/auth/register    Register new user
 POST /api/auth/login       Login
 GET  /api/auth/me          Get current user
 PUT  /api/auth/profile     Update profile
 ```
 
-### Finance
-```
+**Finance**
+```text
 POST /api/finance/upload        Upload CSV transactions
 GET  /api/finance/dashboard     Get dashboard data
 GET  /api/finance/subscriptions Detect subscription leaks
@@ -254,16 +290,6 @@ GET  /api/finance/chat-history  Get chat history
 
 ---
 
-## 🧠 How RAG Works
-
-1. **Ingestion** (one-time): Finance docs are split into chunks → embedded using Google's `text-embedding-004` model → stored in MongoDB Atlas Vector Search
-
-2. **Retrieval** (every chat): User question → embedded with `text-embedding-004` → vector similarity search → top 5 relevant chunks retrieved
-
-3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini 2.5 Flash → personalized answer
-
----
-
 ## 🎨 Frontend Pages
 
 | Route | Description |
@@ -273,19 +299,6 @@ GET  /api/finance/chat-history  Get chat history
 | `/insights` | Deep spending analysis, category breakdown, trends |
 | `/chat` | AI chat with suggested prompts |
 | `/settings` | Profile, income, risk profile settings |
-
----
-
-## 📦 Tech Stack
-
-- **Frontend**: Next.js 14, Tailwind CSS, Recharts
-- **Backend**: Node.js, Express.js
-- **MCP**: @modelcontextprotocol/sdk
-- **AI**: Google Gemini 2.5 Flash + text-embedding-004
-- **RAG**: LangChain JS
-- **Database**: MongoDB Atlas
-- **Vector DB**: MongoDB Atlas Vector Search
-- **Auth**: JWT + bcrypt
 
 ---
 
