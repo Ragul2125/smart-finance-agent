@@ -24,7 +24,7 @@ Robust automated testing utilizing **Jest** (with experimental VM modules for ES
 
 ## 🏗️ Architecture Diagram
 
-![Smart Finance Agent Architecture](./architecture.png)
+![Smart Finance Agent Architecture](./public/architecture.png)
 
 ---
 
