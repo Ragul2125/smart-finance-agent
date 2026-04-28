@@ -1,0 +1,123 @@
+SYSTEMATIC INVESTMENT PLAN (SIP) GUIDE
+=======================================
+
+WHAT IS SIP?
+------------
+A Systematic Investment Plan (SIP) allows you to invest a fixed amount regularly
+(monthly/weekly) in mutual funds. It leverages rupee cost averaging and compounding
+to build wealth over time.
+
+HOW SIP WORKS
+-------------
+- You invest a fixed amount every month (e.g., $100 or ₹5000)
+- Units are purchased at current NAV (Net Asset Value)
+- When markets are low, you get more units
+- When markets are high, you get fewer units
+- Over time, average cost per unit is lower than average market price
+- This is called Rupee Cost Averaging
+
+POWER OF COMPOUNDING
+--------------------
+Example: $200/month SIP for 20 years at 12% annual return
+- Total invested: $48,000
+- Final corpus: ~$196,000
+- Wealth created: ~$148,000 (3x your investment!)
+
+The earlier you start, the more powerful compounding becomes.
+
+TYPES OF MUTUAL FUNDS FOR SIP
+------------------------------
+
+1. EQUITY FUNDS (High Risk, High Return)
+   - Large Cap Funds: Invest in top 100 companies, relatively stable
+   - Mid Cap Funds: Invest in 101-250 ranked companies, higher growth potential
+   - Small Cap Funds: Invest in smaller companies, highest risk and return
+   - Index Funds: Track market index (S&P 500, Nifty 50), low cost
+   - ELSS (Tax Saving): 3-year lock-in, tax deduction benefit
+
+2. DEBT FUNDS (Low Risk, Stable Return)
+   - Liquid Funds: Very short term, like savings account
+   - Short Duration Funds: 1-3 year horizon
+   - Corporate Bond Funds: Higher yield than government bonds
+   - Government Securities: Safest debt option
+
+3. HYBRID FUNDS (Medium Risk, Balanced Return)
+   - Balanced Advantage Funds: Dynamic equity-debt allocation
+   - Aggressive Hybrid: 65-80% equity, rest debt
+   - Conservative Hybrid: 10-25% equity, rest debt
+
+RISK PROFILE ASSESSMENT
+------------------------
+
+CONSERVATIVE INVESTOR:
+- Age: 50+ or risk-averse
+- Allocation: 20% equity, 80% debt
+- Recommended: Liquid funds, short duration funds, FD
+- Expected return: 6-8% annually
+
+MODERATE INVESTOR:
+- Age: 35-50 or balanced approach
+- Allocation: 50% equity, 50% debt
+- Recommended: Balanced funds, large cap + debt mix
+- Expected return: 9-11% annually
+
+AGGRESSIVE INVESTOR:
+- Age: 20-35 or high risk tolerance
+- Allocation: 80% equity, 20% debt
+- Recommended: Mid/small cap, index funds, ELSS
+- Expected return: 12-15% annually
+
+FIXED DEPOSITS (FD)
+-------------------
+- Guaranteed returns, no market risk
+- Current rates: 6-7.5% per annum (varies by bank)
+- Best for: Emergency fund, short-term goals (1-3 years)
+- Tax: Interest is taxable as per income slab
+- Senior citizens get 0.25-0.5% extra interest
+
+INDEX FUNDS
+-----------
+- Track a market index (S&P 500, Nifty 50, Nasdaq)
+- Very low expense ratio (0.1-0.5%)
+- Diversified automatically
+- Outperform 80% of actively managed funds over 10+ years
+- Best for: Long-term wealth creation, beginners
+
+INVESTMENT STRATEGY BY GOAL
+----------------------------
+
+SHORT TERM (1-3 years):
+- FD, Liquid Funds, Short Duration Debt Funds
+- Capital preservation is priority
+
+MEDIUM TERM (3-7 years):
+- Balanced/Hybrid Funds, Large Cap Equity
+- Mix of growth and stability
+
+LONG TERM (7+ years):
+- Equity Funds, Index Funds, ELSS
+- Maximum growth potential
+
+RETIREMENT PLANNING:
+- Start early, invest consistently
+- Increase SIP amount by 10% every year
+- Diversify across asset classes
+- Consider NPS (National Pension System) for tax benefits
+
+HOW MUCH TO INVEST?
+-------------------
+Rule of thumb: Invest at least 20% of monthly income
+- Emergency fund first (3-6 months expenses)
+- Then start SIP with whatever you can afford
+- Increase gradually as income grows
+- Never stop SIP during market downturns (that's when you get more units!)
+
+COMMON SIP MISTAKES TO AVOID
+-----------------------------
+1. Stopping SIP when markets fall (worst mistake!)
+2. Investing without a goal
+3. Choosing funds based on past returns only
+4. Not reviewing portfolio annually
+5. Investing in too many funds (5-7 is enough)
+6. Ignoring expense ratio
+7. Not increasing SIP amount over time
