@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { api, BASE_URL } from "../../../lib/api";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CONSTANTS
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 const SUGGESTIONS = [
   "Where is my money leaking?",
@@ -34,28 +32,26 @@ const COLOR_MAP = {
   yellow: { bg: "bg-amber-900/20",  border: "border-amber-500/30",  text: "text-amber-400",  dot: "bg-amber-400",  ring: "ring-amber-500/30"  },
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// LIVE AGENT PROCESSING PANEL
-// Shows in real-time as the agent calls each tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 
 function AgentProcessingPanel({ steps, phase }) {
-  // phase: "thinking" | "working" | "done"
+  
   const allTools = Object.keys(TOOL_META);
 
   return (
     <div className="flex gap-3">
-      {/* Avatar */}
+      {}
       <div className="w-8 h-8 rounded-xl bg-[#141929] border border-brand-500/30 flex items-center justify-center text-sm flex-shrink-0"
            style={{ boxShadow: "0 0 12px rgba(139,92,246,0.2)" }}>
         🤖
       </div>
 
-      {/* Panel */}
+      {}
       <div className="flex-1 max-w-[85%] bg-[#0a0d1a] border border-[#1c2236] rounded-2xl rounded-tl-sm overflow-hidden"
            style={{ boxShadow: "0 0 0 1px rgba(139,92,246,0.08), 0 4px 24px rgba(0,0,0,0.4)" }}>
 
-        {/* Header */}
+        {}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1c2236] bg-[#0e1220]">
           <div className="flex gap-1">
             {[0, 1, 2].map((i) => (
@@ -75,12 +71,12 @@ function AgentProcessingPanel({ steps, phase }) {
           )}
         </div>
 
-        {/* Query display */}
+        {}
         <div className="px-4 pt-3 pb-2">
           <p className="text-xs text-[#7b82a8] uppercase tracking-wider mb-1">Processing query</p>
         </div>
 
-        {/* Tool pipeline */}
+        {}
         <div className="px-4 pb-4 space-y-2">
           {steps.length === 0 && phase === "thinking" && (
             <div className="flex items-center gap-3 py-2">
@@ -105,7 +101,7 @@ function AgentProcessingPanel({ steps, phase }) {
                   "bg-[#0e1220] border-[#1c2236]"
                 }`}
               >
-                {/* Step number + status icon */}
+                {}
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm flex-shrink-0 transition-all duration-300 ${
                   isDone   ? `${colors.bg} border ${colors.border}` :
                   isActive ? "bg-brand-500/20 border border-brand-500/30" :
@@ -120,7 +116,7 @@ function AgentProcessingPanel({ steps, phase }) {
                   )}
                 </div>
 
-                {/* Tool info */}
+                {}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="text-base">{meta.icon}</span>
@@ -132,12 +128,12 @@ function AgentProcessingPanel({ steps, phase }) {
                     )}
                   </div>
 
-                  {/* Description while calling */}
+                  {}
                   {isActive && (
                     <p className="text-xs text-[#7b82a8] mt-0.5">{meta.desc}</p>
                   )}
 
-                  {/* Result summary when done */}
+                  {}
                   {isDone && step.resultSummary && (
                     <p className={`text-xs mt-0.5 ${colors.text} opacity-80`}>
                       ✓ {step.resultSummary}
@@ -145,7 +141,7 @@ function AgentProcessingPanel({ steps, phase }) {
                   )}
                 </div>
 
-                {/* Duration badge */}
+                {}
                 {isDone && (
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${colors.bg} ${colors.text} border ${colors.border} flex-shrink-0`}>
                     done
@@ -155,7 +151,7 @@ function AgentProcessingPanel({ steps, phase }) {
             );
           })}
 
-          {/* "Synthesizing answer" step — shows after all tools done */}
+          {}
           {phase === "done" && (
             <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-900/15 border border-emerald-500/20">
               <div className="w-7 h-7 rounded-lg bg-emerald-900/30 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
@@ -173,9 +169,7 @@ function AgentProcessingPanel({ steps, phase }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// COMPLETED MESSAGE — shown after agent finishes
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function AgentMessage({ msg }) {
   const [showTrace, setShowTrace] = useState(false);
@@ -187,14 +181,14 @@ function AgentMessage({ msg }) {
       </div>
 
       <div className="max-w-[78%] bg-[#0e1220] border border-[#1c2236] rounded-2xl rounded-tl-sm overflow-hidden">
-        {/* Message body */}
+        {}
         <div className="px-4 py-3 text-sm text-[#c8cae0] leading-relaxed">
           {msg.content.split("\n").map((line, i) =>
             line.trim() ? <p key={i} className={i > 0 ? "mt-2" : ""}>{line}</p> : null
           )}
         </div>
 
-        {/* Tools used strip */}
+        {}
         {msg.toolsUsed?.length > 0 && (
           <div className="px-4 pb-3 flex flex-wrap gap-1.5">
             {msg.toolsUsed.map((t) => {
@@ -209,7 +203,7 @@ function AgentMessage({ msg }) {
           </div>
         )}
 
-        {/* Action items */}
+        {}
         {msg.actionItems?.length > 0 && (
           <div className="px-4 pb-3 pt-1 border-t border-[#1c2236]">
             <p className="text-xs font-semibold text-brand-400 uppercase tracking-wider mb-2">✅ Action Items</p>
@@ -224,7 +218,7 @@ function AgentMessage({ msg }) {
           </div>
         )}
 
-        {/* Reasoning trace toggle */}
+        {}
         {msg.reasoningSteps?.length > 0 && (
           <div className="px-4 pb-3 border-t border-[#1c2236] pt-2">
             <button onClick={() => setShowTrace(p => !p)}
@@ -262,9 +256,7 @@ function AgentMessage({ msg }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// USER MESSAGE
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function UserMessage({ content }) {
   return (
@@ -279,9 +271,7 @@ function UserMessage({ content }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CLASSIC TYPING INDICATOR
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 function ClassicTyping() {
   return (
@@ -299,9 +289,7 @@ function ClassicTyping() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// MAIN CHAT PAGE
-// ─────────────────────────────────────────────────────────────────────────────
+
 
 export default function ChatPage() {
   const [messages,   setMessages]   = useState([{
@@ -312,22 +300,19 @@ export default function ChatPage() {
   const [loading,    setLoading]    = useState(false);
   const [agentMode,  setAgentMode]  = useState(true);
 
-  // Live agent state — shown while agent is processing
-  const [liveSteps,  setLiveSteps]  = useState([]);   // tool steps as they arrive
-  const [livePhase,  setLivePhase]  = useState(null); // "thinking" | "working" | "done" | null
+  const [liveSteps,  setLiveSteps]  = useState([]);   
+  const [livePhase,  setLivePhase]  = useState(null); 
 
   const bottomRef  = useRef(null);
   const inputRef   = useRef(null);
-  const esRef      = useRef(null); // EventSource ref
+  const esRef      = useRef(null); 
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, liveSteps, livePhase]);
 
-  // Clean up EventSource on unmount
   useEffect(() => () => esRef.current?.close(), []);
 
-  // ── Send message ────────────────────────────────────────────────────────────
   async function sendMessage(text) {
     const userText = (text || input).trim();
     if (!userText || loading) return;
@@ -343,7 +328,6 @@ export default function ChatPage() {
     }
   }
 
-  // ── Agent mode: SSE streaming ───────────────────────────────────────────────
   async function sendAgentMessage(userText) {
     setLiveSteps([]);
     setLivePhase("thinking");
@@ -389,7 +373,7 @@ export default function ChatPage() {
             break;
 
           case "done":
-            // Show "done" phase briefly, then move to message
+            
             setLivePhase("done");
             setTimeout(() => {
               setMessages(prev => [...prev, {
@@ -404,7 +388,7 @@ export default function ChatPage() {
               setLivePhase(null);
               setLoading(false);
               inputRef.current?.focus();
-            }, 800); // brief pause so user sees "done" state
+            }, 800); 
             es.close();
             break;
 
@@ -436,7 +420,6 @@ export default function ChatPage() {
     };
   }
 
-  // ── Classic mode ────────────────────────────────────────────────────────────
   async function sendClassicMessage(userText) {
     try {
       const history = messages.slice(-6).map(m => ({ role: m.role, content: m.content }));
@@ -455,11 +438,10 @@ export default function ChatPage() {
     }
   }
 
-  // ─────────────────────────────────────────────────────────────────────────
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)]">
 
-      {/* ── Header ── */}
+      {}
       <div className="flex items-center justify-between mb-5 flex-shrink-0">
         <div>
           <h1 className="text-2xl font-bold text-[#e8eaf6]">AI Finance Chat</h1>
@@ -490,7 +472,7 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* ── Agent mode explainer (first visit) ── */}
+      {}
       {agentMode && messages.length === 1 && !loading && (
         <div className="flex-shrink-0 mb-4 bg-brand-500/6 border border-brand-500/15 rounded-xl px-4 py-3">
           <div className="flex items-start gap-3">
@@ -506,7 +488,7 @@ export default function ChatPage() {
         </div>
       )}
 
-      {/* ── Messages + Live Panel ── */}
+      {}
       <div className="flex-1 overflow-y-auto space-y-4 pb-4 pr-1">
         {messages.map((msg, i) => (
           msg.role === "user"
@@ -537,18 +519,18 @@ export default function ChatPage() {
               )
         ))}
 
-        {/* ── LIVE AGENT PROCESSING PANEL ── */}
+        {}
         {livePhase && (
           <AgentProcessingPanel steps={liveSteps} phase={livePhase} />
         )}
 
-        {/* Classic typing indicator */}
+        {}
         {loading && !agentMode && <ClassicTyping />}
 
         <div ref={bottomRef} />
       </div>
 
-      {/* ── Suggestions ── */}
+      {}
       {messages.length === 1 && !loading && (
         <div className="flex-shrink-0 mb-4">
           <p className="text-xs text-[#7b82a8] mb-2 uppercase tracking-wider">Try asking:</p>
@@ -563,7 +545,7 @@ export default function ChatPage() {
         </div>
       )}
 
-      {/* ── Input ── */}
+      {}
       <div className="flex-shrink-0 flex gap-3 items-end">
         <div className="flex-1">
           <textarea ref={inputRef} value={input}

@@ -14,7 +14,6 @@
 import { DynamicStructuredTool } from "@langchain/core/tools";
 import { z } from "zod";
 
-// Import MCP tool functions directly (no subprocess needed inside the agent)
 import { transactionReaderTool }   from "../../mcp-server/tools/transaction_reader_tool.js";
 import { subscriptionDetectorTool } from "../../mcp-server/tools/subscription_detector_tool.js";
 import { spendingAnalyzerTool }    from "../../mcp-server/tools/spending_analyzer_tool.js";
@@ -22,9 +21,8 @@ import { budgetPlannerTool }       from "../../mcp-server/tools/budget_planner_t
 import { investmentAdvisorTool }   from "../../mcp-server/tools/investment_advisor_tool.js";
 import { ragRetrieverTool }        from "../../mcp-server/tools/rag_retriever_tool.js";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 1 — transaction_reader_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const transactionReaderAgentTool = new DynamicStructuredTool({
   name: "transaction_reader_tool",
   description:
@@ -41,9 +39,8 @@ export const transactionReaderAgentTool = new DynamicStructuredTool({
   },
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 2 — subscription_detector_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const subscriptionDetectorAgentTool = new DynamicStructuredTool({
   name: "subscription_detector_tool",
   description:
@@ -61,9 +58,8 @@ export const subscriptionDetectorAgentTool = new DynamicStructuredTool({
   },
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 3 — spending_analyzer_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const spendingAnalyzerAgentTool = new DynamicStructuredTool({
   name: "spending_analyzer_tool",
   description:
@@ -80,9 +76,8 @@ export const spendingAnalyzerAgentTool = new DynamicStructuredTool({
   },
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 4 — budget_planner_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const budgetPlannerAgentTool = new DynamicStructuredTool({
   name: "budget_planner_tool",
   description:
@@ -100,9 +95,8 @@ export const budgetPlannerAgentTool = new DynamicStructuredTool({
   },
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 5 — investment_advisor_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const investmentAdvisorAgentTool = new DynamicStructuredTool({
   name: "investment_advisor_tool",
   description:
@@ -122,9 +116,8 @@ export const investmentAdvisorAgentTool = new DynamicStructuredTool({
   },
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TOOL 6 — rag_retriever_tool
-// ─────────────────────────────────────────────────────────────────────────────
+
+
 export const ragRetrieverAgentTool = new DynamicStructuredTool({
   name: "rag_retriever_tool",
   description:
@@ -138,12 +131,11 @@ export const ragRetrieverAgentTool = new DynamicStructuredTool({
   }),
   func: async ({ query, userId, topK }) => {
     const result = await ragRetrieverTool({ query, userId, topK });
-    // Return just the context string to keep token count low
+    
     return result.context || "No relevant documents found.";
   },
 });
 
-// Export all tools as an array for easy registration
 export const ALL_AGENT_TOOLS = [
   transactionReaderAgentTool,
   subscriptionDetectorAgentTool,

@@ -29,7 +29,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env" });
 
-// Chat history schema
 const chatHistorySchema = new mongoose.Schema({
   userId: { type: String, required: true, index: true },
   messages: [
@@ -136,7 +135,7 @@ function buildUserPrompt(userMessage, toolOutputs, ragContext, chatHistory) {
         prompt += "\n";
       }
     } catch {
-      // Ignore chat history parse errors
+      
     }
   }
 
@@ -146,13 +145,13 @@ function buildUserPrompt(userMessage, toolOutputs, ragContext, chatHistory) {
 
 /**
  * Call Gemini to generate the response.
- * Uses gemini-1.5-flash — fast, cheap, and great for finance Q&A.
+ * Uses gemini-2.5-flash — fast, cheap, and great for finance Q&A.
  */
 async function generateResponse(systemPrompt, userPrompt) {
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     systemInstruction: systemPrompt,
     generationConfig: {
       temperature: 0.7,
@@ -170,11 +169,10 @@ async function generateResponse(systemPrompt, userPrompt) {
 function extractActionItems(response) {
   const actionItems = [];
 
-  // Look for numbered lists or bullet points
   const lines = response.split("\n");
   lines.forEach((line) => {
     const trimmed = line.trim();
-    // Match lines starting with numbers, bullets, or action words
+    
     if (
       /^[\d]+\.|^[-•*]|^(Cancel|Start|Open|Set up|Review|Cut|Save|Invest|Transfer|Automate)/i.test(
         trimmed
@@ -185,7 +183,7 @@ function extractActionItems(response) {
     }
   });
 
-  return actionItems.slice(0, 5); // Return max 5 action items
+  return actionItems.slice(0, 5); 
 }
 
 /**
@@ -209,12 +207,11 @@ export async function financeChatTool({
       chatHistory
     );
 
-    // Generate AI response
     let aiResponse;
     try {
       aiResponse = await generateResponse(systemPrompt, userPrompt);
     } catch (aiError) {
-      // Fallback response if AI call fails
+      
       aiResponse = `I analyzed your financial data. Here's what I found:\n\n${
         toolOutputs
           ? JSON.parse(toolOutputs)?.subscriptions?.insight ||
@@ -224,10 +221,8 @@ export async function financeChatTool({
       }`;
     }
 
-    // Extract action items from response
     const actionItems = extractActionItems(aiResponse);
 
-    // Save to chat history
     await ChatHistory.findOneAndUpdate(
       { userId },
       {

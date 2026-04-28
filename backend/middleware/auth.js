@@ -6,7 +6,7 @@
 import jwt from "jsonwebtoken";
 
 export function authenticate(req, res, next) {
-  // Accept token from Authorization header OR query param (needed for EventSource/SSE)
+  
   const authHeader = req.headers.authorization;
   const queryToken = req.query.token;
 

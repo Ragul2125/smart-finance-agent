@@ -25,7 +25,6 @@ dotenv.config({ path: "../.env" });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Knowledge vector schema
 const knowledgeVectorSchema = new mongoose.Schema({
   content: { type: String, required: true },
   embedding: { type: [Number], required: true },
@@ -48,8 +47,8 @@ const KnowledgeVector =
  */
 async function splitIntoChunks(text) {
   const splitter = new RecursiveCharacterTextSplitter({
-    chunkSize: 800,       // ~800 characters per chunk
-    chunkOverlap: 100,    // 100 char overlap between chunks for context continuity
+    chunkSize: 800,       
+    chunkOverlap: 100,    
     separators: ["\n\n", "\n", ". ", " "],
   });
 
@@ -63,10 +62,9 @@ async function splitIntoChunks(text) {
 async function generateEmbeddings(texts) {
   const embeddings = new GoogleGenerativeAIEmbeddings({
     apiKey: process.env.GEMINI_API_KEY,
-    modelName: "text-embedding-004", // 768 dimensions
+    modelName: "text-embedding-004", 
   });
 
-  // Process in batches of 5 to stay within Gemini free-tier rate limits
   const batchSize = 5;
   const allEmbeddings = [];
 
@@ -76,7 +74,6 @@ async function generateEmbeddings(texts) {
     allEmbeddings.push(...batchEmbeddings);
     console.log(`  Embedded ${Math.min(i + batchSize, texts.length)}/${texts.length} chunks...`);
 
-    // Delay between batches to respect Gemini rate limits (60 req/min free tier)
     if (i + batchSize < texts.length) {
       await new Promise((resolve) => setTimeout(resolve, 1200));
     }
@@ -98,7 +95,6 @@ async function ingestDocument(filePath, fileName) {
 
   const embeddings = await generateEmbeddings(chunks);
 
-  // Build documents to insert
   const documents = chunks.map((chunk, index) => ({
     content: chunk,
     embedding: embeddings[index],
@@ -110,10 +106,8 @@ async function ingestDocument(filePath, fileName) {
     },
   }));
 
-  // Delete existing docs for this source
   await KnowledgeVector.deleteMany({ "metadata.source": fileName });
 
-  // Insert new embeddings
   await KnowledgeVector.insertMany(documents);
 
   console.log(`  ✅ Stored ${documents.length} vectors for ${fileName}`);
@@ -126,11 +120,9 @@ async function ingestDocument(filePath, fileName) {
 async function main() {
   console.log("🚀 Starting document ingestion...\n");
 
-  // Connect to MongoDB
   await mongoose.connect(process.env.MONGODB_URI);
   console.log("✅ Connected to MongoDB Atlas");
 
-  // Find all .txt files in data/docs/
   const docsDir = path.join(__dirname, "../../data/docs");
 
   if (!fs.existsSync(docsDir)) {

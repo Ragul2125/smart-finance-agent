@@ -34,7 +34,6 @@ async function connectDB() {
   }
 }
 
-// Investment portfolios by risk profile
 const PORTFOLIOS = {
   conservative: {
     label: "Conservative Portfolio",
@@ -226,7 +225,6 @@ const PORTFOLIOS = {
   },
 };
 
-// Goal-specific adjustments
 const GOAL_ADJUSTMENTS = {
   retirement: {
     message: "For retirement, maximize tax-advantaged accounts (401k, IRA, NPS) first.",
@@ -256,8 +254,8 @@ const GOAL_ADJUSTMENTS = {
  * This is the SIP future value formula
  */
 function calculateSIPProjection(monthlyAmount, annualReturnPct, years) {
-  const r = annualReturnPct / 100 / 12; // Monthly rate
-  const n = years * 12;                  // Total months
+  const r = annualReturnPct / 100 / 12; 
+  const n = years * 12;                  
   const futureValue = monthlyAmount * (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
   const totalInvested = monthlyAmount * n;
   const wealthCreated = futureValue - totalInvested;
@@ -296,19 +294,16 @@ export async function investmentAdvisorTool({
 
     const goalInfo = GOAL_ADJUSTMENTS[investmentGoal] || GOAL_ADJUSTMENTS.wealth;
 
-    // ── Calculate allocation amounts ──────────────────────────────
     const instrumentsWithAmounts = portfolio.instruments.map((instrument) => ({
       ...instrument,
       monthlyAmount: Math.round((monthlySavings * instrument.allocation) / 100),
     }));
 
-    // ── Projections ───────────────────────────────────────────────
     const expectedReturn = portfolio.expectedReturn;
     const projections = [5, 10, 15, 20]
       .filter((y) => y <= Math.max(timeHorizon + 5, 20))
       .map((years) => calculateSIPProjection(monthlySavings, expectedReturn, years));
 
-    // ── Action Plan ───────────────────────────────────────────────
     const actionPlan = [
       {
         step: 1,
@@ -342,7 +337,6 @@ export async function investmentAdvisorTool({
       },
     ];
 
-    // ── Key Insights ──────────────────────────────────────────────
     const targetProjection = calculateSIPProjection(monthlySavings, expectedReturn, timeHorizon);
 
     const insights = [

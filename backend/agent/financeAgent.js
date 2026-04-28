@@ -27,7 +27,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env" });
 
-// ── Chat history schema (reuse from finance_chat_tool) ────────────────────────
 const chatHistorySchema = new mongoose.Schema({
   userId:   { type: String, required: true, index: true },
   messages: [{
@@ -42,21 +41,18 @@ const ChatHistory =
   mongoose.models.ChatHistory ||
   mongoose.model("ChatHistory", chatHistorySchema);
 
-// ── In-memory checkpointer for conversation continuity ────────────────────────
-// Each userId gets its own thread so the agent remembers context
+
 const memorySaver = new MemorySaver();
 
-// ── Gemini model ──────────────────────────────────────────────────────────────
 function createModel() {
   return new ChatGoogleGenerativeAI({
-    model:       "gemini-1.5-flash",
+    model:       "gemini-2.5-flash",
     apiKey:      process.env.GEMINI_API_KEY,
-    temperature: 0.3,   // Lower = more consistent tool-calling decisions
+    temperature: 0.3,   
     maxOutputTokens: 2000,
   });
 }
 
-// ── System prompt ─────────────────────────────────────────────────────────────
 const SYSTEM_PROMPT = `You are a Smart Finance Copilot — an expert AI agent that helps users understand and improve their personal finances.
 
 You have access to 6 specialized tools. Use them intelligently:
@@ -87,7 +83,6 @@ IMPORTANT:
 - If you don't have transaction data, tell the user to upload their CSV first
 - Never make up numbers — only use data from tool results`;
 
-// ── Agent factory ─────────────────────────────────────────────────────────────
 let agentInstance = null;
 
 function getAgent() {
@@ -103,7 +98,6 @@ function getAgent() {
   return agentInstance;
 }
 
-// ── Tool metadata for UI display ─────────────────────────────────────────────
 const TOOL_META = {
   transaction_reader_tool:    { icon: "📄", label: "Reading Transactions",      color: "blue"   },
   subscription_detector_tool: { icon: "🔔", label: "Detecting Subscriptions",   color: "yellow" },
@@ -113,7 +107,6 @@ const TOOL_META = {
   rag_retriever_tool:         { icon: "🔍", label: "Searching Knowledge Base",  color: "violet" },
 };
 
-// ── Main agent runner ─────────────────────────────────────────────────────────
 
 /**
  * Run the finance agent for a user message.
@@ -157,7 +150,7 @@ export async function runFinanceAgentStream({ userId, userMessage, riskProfile =
       lastMessages = chunk.messages;
 
       for (const msg of chunk.messages) {
-        // ── Agent decided to call a tool ──────────────────────────────────
+        
         if (msg._getType?.() === "ai" && msg.tool_calls?.length > 0) {
           for (const tc of msg.tool_calls) {
             const meta = TOOL_META[tc.name] || { icon: "🔧", label: tc.name, color: "violet" };
@@ -175,12 +168,10 @@ export async function runFinanceAgentStream({ userId, userMessage, riskProfile =
             reasoningSteps.push(step);
             if (!toolsUsed.includes(tc.name)) toolsUsed.push(tc.name);
 
-            // 🔴 EMIT: tool is starting
             onEvent?.({ type: "tool_start", ...step });
           }
         }
 
-        // ── Tool result came back ─────────────────────────────────────────
         if (msg._getType?.() === "tool") {
           const lastStep = reasoningSteps.findLast((s) => s.status === "calling");
           if (lastStep) {
@@ -194,24 +185,43 @@ export async function runFinanceAgentStream({ userId, userMessage, riskProfile =
               lastStep.resultSummary = "Result received";
             }
 
-            // 🟢 EMIT: tool finished with result
             onEvent?.({ type: "tool_done", ...lastStep });
           }
         }
 
-        // ── Agent is thinking (intermediate AI message) ───────────────────
         if (msg._getType?.() === "ai" && !msg.tool_calls?.length && msg.content) {
           onEvent?.({ type: "thinking", message: "Synthesizing final answer…" });
         }
       }
     }
 
-    // Final answer
     const finalMsg = lastMessages
       .filter((m) => m._getType?.() === "ai" && !m.tool_calls?.length)
       .pop();
 
-    const finalResponse = finalMsg?.content || "I couldn't generate a response. Please try again.";
+    let finalResponse = finalMsg?.content || "I couldn't generate a response. Please try again.";
+    
+    // ==========================================
+    // LLM OUTPUT GUARDRAILS
+    // ==========================================
+    function applyGuardrails(response) {
+      const forbiddenKeywords = ['guaranteed return', 'get rich quick', 'insider trading', 'illegal', '100% safe'];
+      const lowerResp = response.toLowerCase();
+      
+      for (const word of forbiddenKeywords) {
+        if (lowerResp.includes(word)) {
+          return "⚠️ Guardrail Alert: The generated response contained unsafe or non-compliant financial terminology and was blocked.";
+        }
+      }
+      
+      if (!lowerResp.includes('not financial advice') && !lowerResp.includes('financial advisor')) {
+        return response + "\n\n*Disclaimer: I am an AI Copilot, not a certified financial advisor. Please consult a professional before making major financial decisions.*";
+      }
+      return response;
+    }
+
+    finalResponse = applyGuardrails(finalResponse);
+
     const actionItems   = extractActionItems(finalResponse);
 
     await saveChatHistory(userId, userMessage, finalResponse);
@@ -225,7 +235,6 @@ export async function runFinanceAgentStream({ userId, userMessage, riskProfile =
       agentMode:      true,
     };
 
-    // 🏁 EMIT: all done
     onEvent?.({ type: "done", ...result });
 
     return result;
@@ -246,7 +255,6 @@ export async function runFinanceAgentStream({ userId, userMessage, riskProfile =
   }
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
 
 /**
  * Create a short human-readable summary of a tool result

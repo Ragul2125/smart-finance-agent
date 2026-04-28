@@ -13,14 +13,13 @@ const transactionSchema = new mongoose.Schema(
     amount: { type: Number, required: true },
     category: { type: String, required: true },
     type: { type: String, enum: ["credit", "debit"], required: true },
-    month: { type: String, index: true }, // "2024-01"
+    month: { type: String, index: true }, 
     dayOfWeek: { type: String },
     isWeekend: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
 
-// Compound index for efficient user+month queries
 transactionSchema.index({ userId: 1, month: 1 });
 transactionSchema.index({ userId: 1, category: 1 });
 

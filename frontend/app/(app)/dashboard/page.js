@@ -56,7 +56,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[#e8eaf6]">Dashboard</h1>
@@ -65,7 +65,7 @@ export default function DashboardPage() {
         <Link href="/chat" className="btn-primary text-sm">💬 Ask AI Copilot</Link>
       </div>
 
-      {/* Stat Cards */}
+      {}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Total Income"   value={formatCurrency(s.totalIncome)}   icon="💵" color="green"  subtitle="This period" />
         <StatCard title="Total Expenses" value={formatCurrency(s.totalExpenses)} icon="💸" color="red"    subtitle={`${s.transactionCount} transactions`} />
@@ -73,9 +73,9 @@ export default function DashboardPage() {
         <StatCard title="Subscription Leaks" value={formatCurrency(subscriptions?.totalMonthlySubscriptionCost)} icon="🔔" color="yellow" subtitle={`${subscriptions?.totalSubscriptions || 0} active`} />
       </div>
 
-      {/* Charts */}
+      {}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Pie */}
+        {}
         <div className="card">
           <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-5">Spending by Category</h2>
           <div className="flex items-center gap-6">
@@ -101,7 +101,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Bar */}
+        {}
         <div className="card">
           <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-5">Monthly Trend</h2>
           {monthly.length > 0 ? (
@@ -120,9 +120,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Bottom Row */}
+      {}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Subscriptions */}
+        {}
         <div className="card">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider">🔔 Subscription Leaks</h2>
@@ -152,7 +152,7 @@ export default function DashboardPage() {
           )}
         </div>
 
-        {/* AI Insights */}
+        {}
         <div className="card">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider">🤖 AI Insights</h2>

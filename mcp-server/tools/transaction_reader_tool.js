@@ -24,7 +24,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env" });
 
-// MongoDB Transaction Schema
 const transactionSchema = new mongoose.Schema({
   userId: { type: String, required: true, index: true },
   date: { type: Date, required: true },
@@ -32,13 +31,12 @@ const transactionSchema = new mongoose.Schema({
   amount: { type: Number, required: true },
   category: { type: String, required: true },
   type: { type: String, enum: ["credit", "debit"], required: true },
-  month: { type: String }, // "2024-01" format for easy grouping
-  dayOfWeek: { type: String }, // "Monday", "Saturday" etc.
+  month: { type: String }, 
+  dayOfWeek: { type: String }, 
   isWeekend: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 
-// Get or create the Transaction model
 const Transaction =
   mongoose.models.Transaction ||
   mongoose.model("Transaction", transactionSchema);
@@ -57,14 +55,13 @@ async function connectDB() {
  * This is a simple keyword-based categorizer
  */
 function detectCategory(description, existingCategory) {
-  // If category already provided in CSV, use it
+  
   if (existingCategory && existingCategory.trim()) {
     return existingCategory.trim();
   }
 
   const desc = description.toLowerCase();
 
-  // Category detection rules
   const categoryRules = [
     { keywords: ["netflix", "hulu", "disney", "hbo", "prime video", "youtube premium", "spotify", "apple music"], category: "Entertainment" },
     { keywords: ["grocery", "supermarket", "whole foods", "trader joe", "walmart", "costco", "safeway"], category: "Food" },
@@ -96,9 +93,8 @@ export async function transactionReaderTool({ csvData, userId }) {
   try {
     await connectDB();
 
-    // Parse CSV data
     const records = parse(csvData, {
-      columns: true,           // Use first row as column headers
+      columns: true,           
       skip_empty_lines: true,
       trim: true,
     });
@@ -110,7 +106,6 @@ export async function transactionReaderTool({ csvData, userId }) {
     const parsedTransactions = [];
     const errors = [];
 
-    // Process each CSV row
     for (let i = 0; i < records.length; i++) {
       const row = records[i];
 
@@ -153,13 +148,10 @@ export async function transactionReaderTool({ csvData, userId }) {
       }
     }
 
-    // Delete existing transactions for this user (fresh upload)
     await Transaction.deleteMany({ userId });
 
-    // Insert all parsed transactions
     const inserted = await Transaction.insertMany(parsedTransactions);
 
-    // Calculate summary statistics
     const summary = calculateSummary(parsedTransactions);
 
     return {
@@ -168,7 +160,7 @@ export async function transactionReaderTool({ csvData, userId }) {
       transactionCount: inserted.length,
       errors: errors.length > 0 ? errors : undefined,
       summary,
-      // Return first 10 transactions as preview
+      
       preview: parsedTransactions.slice(0, 10).map((t) => ({
         date: t.date.toISOString().split("T")[0],
         description: t.description,
@@ -197,7 +189,6 @@ function calculateSummary(transactions) {
     .filter((t) => t.type === "debit")
     .reduce((sum, t) => sum + t.amount, 0);
 
-  // Group by category
   const categoryBreakdown = {};
   transactions
     .filter((t) => t.type === "debit")
@@ -209,7 +200,6 @@ function calculateSummary(transactions) {
       categoryBreakdown[t.category].count += 1;
     });
 
-  // Group by month
   const monthlyBreakdown = {};
   transactions.forEach((t) => {
     if (!monthlyBreakdown[t.month]) {

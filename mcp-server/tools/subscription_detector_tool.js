@@ -25,7 +25,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env" });
 
-// Known subscription services with their typical price ranges
 const KNOWN_SUBSCRIPTIONS = [
   { name: "Netflix", keywords: ["netflix"], category: "Streaming" },
   { name: "Spotify", keywords: ["spotify"], category: "Music" },
@@ -60,7 +59,6 @@ const KNOWN_SUBSCRIPTIONS = [
   { name: "Internet Bill", keywords: ["internet", "comcast", "xfinity", "spectrum", "cox"], category: "Utilities" },
 ];
 
-// Get Transaction model (reuse if already defined)
 const transactionSchema = new mongoose.Schema({
   userId: String,
   date: Date,
@@ -76,7 +74,6 @@ const Transaction =
   mongoose.models.Transaction ||
   mongoose.model("Transaction", transactionSchema);
 
-// Get Subscription model for storing results
 const subscriptionSchema = new mongoose.Schema({
   userId: { type: String, required: true, index: true },
   name: String,
@@ -113,11 +110,11 @@ function matchesSubscription(description, sub) {
  * descriptions that appear in multiple months
  */
 function detectRecurringPayments(transactions) {
-  // Group transactions by normalized description
+  
   const grouped = {};
 
   transactions.forEach((t) => {
-    // Normalize description: lowercase, remove special chars
+    
     const normalized = t.description
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, "")
@@ -129,18 +126,16 @@ function detectRecurringPayments(transactions) {
     grouped[normalized].push(t);
   });
 
-  // Find groups that appear in 2+ different months
   const recurring = [];
 
   Object.entries(grouped).forEach(([desc, txns]) => {
     const months = [...new Set(txns.map((t) => t.month))];
 
     if (months.length >= 2) {
-      // Calculate average amount
+      
       const avgAmount =
         txns.reduce((sum, t) => sum + t.amount, 0) / txns.length;
 
-      // Check if amounts are consistent (within 10% variance)
       const maxAmount = Math.max(...txns.map((t) => t.amount));
       const minAmount = Math.min(...txns.map((t) => t.amount));
       const isConsistentAmount = (maxAmount - minAmount) / avgAmount < 0.1;
@@ -193,7 +188,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
   try {
     await connectDB();
 
-    // Fetch user's debit transactions
     const transactions = await Transaction.find({
       userId,
       type: "debit",
@@ -209,7 +203,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
     const detectedSubscriptions = [];
     const matchedDescriptions = new Set();
 
-    // Step 1: Match against known subscription services
     for (const knownSub of KNOWN_SUBSCRIPTIONS) {
       const matchingTxns = transactions.filter((t) =>
         matchesSubscription(t.description, knownSub)
@@ -236,14 +229,12 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
 
         detectedSubscriptions.push(sub);
 
-        // Mark these descriptions as matched
         matchingTxns.forEach((t) =>
           matchedDescriptions.add(t.description.toLowerCase())
         );
       }
     }
 
-    // Step 2: Detect unknown recurring payments
     const unmatchedTxns = transactions.filter(
       (t) => !matchedDescriptions.has(t.description.toLowerCase())
     );
@@ -263,7 +254,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
       });
     });
 
-    // Calculate totals
     const totalMonthlySubscriptionCost = detectedSubscriptions.reduce(
       (sum, s) => sum + s.monthlyAmount,
       0
@@ -271,7 +261,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
 
     const totalAnnualCost = totalMonthlySubscriptionCost * 12;
 
-    // Identify top 3 most expensive to cancel
     const topExpensive = [...detectedSubscriptions]
       .sort((a, b) => b.monthlyAmount - a.monthlyAmount)
       .slice(0, 3);
@@ -281,7 +270,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
       0
     );
 
-    // Save to MongoDB
     await Subscription.deleteMany({ userId });
     if (detectedSubscriptions.length > 0) {
       await Subscription.insertMany(
@@ -289,7 +277,6 @@ export async function subscriptionDetectorTool({ userId, months = 2 }) {
       );
     }
 
-    // Build leak report
     const leakReport = {
       success: true,
       totalSubscriptions: detectedSubscriptions.length,

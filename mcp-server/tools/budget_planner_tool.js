@@ -40,7 +40,6 @@ const Transaction =
   mongoose.models.Transaction ||
   mongoose.model("Transaction", transactionSchema);
 
-// Budget model to persist the generated budget
 const budgetSchema = new mongoose.Schema({
   userId: { type: String, required: true, index: true },
   monthlyIncome: Number,
@@ -70,7 +69,6 @@ async function connectDB() {
   }
 }
 
-// Category classification: Needs vs Wants
 const NEEDS_CATEGORIES = ["Housing", "Utilities", "Food", "Transport", "Health", "Insurance"];
 const WANTS_CATEGORIES = ["Entertainment", "Shopping", "Software", "Education", "Dining Out"];
 const SAVINGS_CATEGORIES = ["Savings", "Investment"];
@@ -82,7 +80,7 @@ function classifyCategory(category) {
   if (NEEDS_CATEGORIES.includes(category)) return "needs";
   if (WANTS_CATEGORIES.includes(category)) return "wants";
   if (SAVINGS_CATEGORIES.includes(category)) return "savings";
-  return "wants"; // Default unknown to wants
+  return "wants";
 }
 
 /**
@@ -91,18 +89,18 @@ function classifyCategory(category) {
 function generateCategoryLimits(income, needsTotal, wantsTotal) {
   return {
     needs: {
-      Housing: Math.round(income * 0.25 * 100) / 100,       // 25% for housing
-      Food: Math.round(income * 0.12 * 100) / 100,           // 12% for food
-      Transport: Math.round(income * 0.08 * 100) / 100,      // 8% for transport
-      Utilities: Math.round(income * 0.05 * 100) / 100,      // 5% for utilities
-      Health: Math.round(income * 0.05 * 100) / 100,         // 5% for health
+      Housing: Math.round(income * 0.25 * 100) / 100,
+      Food: Math.round(income * 0.12 * 100) / 100,
+      Transport: Math.round(income * 0.08 * 100) / 100,
+      Utilities: Math.round(income * 0.05 * 100) / 100,
+      Health: Math.round(income * 0.05 * 100) / 100,
     },
     wants: {
-      Entertainment: Math.round(income * 0.08 * 100) / 100,  // 8% for entertainment
-      Shopping: Math.round(income * 0.10 * 100) / 100,       // 10% for shopping
-      Dining: Math.round(income * 0.07 * 100) / 100,         // 7% for dining out
-      Software: Math.round(income * 0.03 * 100) / 100,       // 3% for software/subscriptions
-      Other: Math.round(income * 0.02 * 100) / 100,          // 2% for other wants
+      Entertainment: Math.round(income * 0.08 * 100) / 100,
+      Shopping: Math.round(income * 0.10 * 100) / 100,
+      Dining: Math.round(income * 0.07 * 100) / 100,
+      Software: Math.round(income * 0.03 * 100) / 100,
+      Other: Math.round(income * 0.02 * 100) / 100,
     },
   };
 }
@@ -114,27 +112,21 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
   try {
     await connectDB();
 
-    // Validate inputs
     if (!monthlyIncome || monthlyIncome <= 0) {
       return { success: false, error: "Please provide a valid monthly income." };
     }
 
-    // Clamp savings goal between 10% and 50%
     const targetSavingsPct = Math.min(Math.max(savingsGoal, 10), 50);
 
-    // ── 50/30/20 Rule Calculation ─────────────────────────────────
-    // Adjust based on savings goal
     const savingsPct = targetSavingsPct;
     const remainingPct = 100 - savingsPct;
-    const needsPct = Math.round(remainingPct * 0.625); // ~62.5% of remaining = needs
-    const wantsPct = remainingPct - needsPct;           // rest = wants
+    const needsPct = Math.round(remainingPct * 0.625);
+    const wantsPct = remainingPct - needsPct;
 
     const needsAllocated = Math.round(monthlyIncome * (needsPct / 100) * 100) / 100;
     const wantsAllocated = Math.round(monthlyIncome * (wantsPct / 100) * 100) / 100;
     const savingsAllocated = Math.round(monthlyIncome * (savingsPct / 100) * 100) / 100;
 
-    // ── Fetch Actual Spending ─────────────────────────────────────
-    // Get last month's transactions for comparison
     const now = new Date();
     const lastMonth = `${now.getFullYear()}-${String(now.getMonth()).padStart(2, "0")}`;
     const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -145,7 +137,6 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
       month: { $in: [lastMonth, currentMonth] },
     });
 
-    // Calculate actual spending by category
     const actualByCategory = {};
     recentTransactions.forEach((t) => {
       if (!actualByCategory[t.category]) {
@@ -154,7 +145,6 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
       actualByCategory[t.category] += t.amount;
     });
 
-    // If no recent data, use all transactions to estimate monthly average
     let actualSpending = actualByCategory;
     if (recentTransactions.length === 0) {
       const allTransactions = await Transaction.find({ userId, type: "debit" });
@@ -162,11 +152,10 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
 
       allTransactions.forEach((t) => {
         if (!actualSpending[t.category]) actualSpending[t.category] = 0;
-        actualSpending[t.category] += t.amount / months; // Monthly average
+        actualSpending[t.category] += t.amount / months;
       });
     }
 
-    // ── Classify Actual Spending ──────────────────────────────────
     let actualNeeds = 0;
     let actualWants = 0;
     let actualSavings = 0;
@@ -178,10 +167,8 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
       else actualSavings += amount;
     });
 
-    // ── Category Limits ───────────────────────────────────────────
     const categoryLimits = generateCategoryLimits(monthlyIncome, needsAllocated, wantsAllocated);
 
-    // ── Budget vs Actual Comparison ───────────────────────────────
     const comparison = {
       needs: {
         budgeted: needsAllocated,
@@ -205,14 +192,12 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
       },
     };
 
-    // ── Savings Breakdown ─────────────────────────────────────────
     const savingsBreakdown = {
-      emergencyFund: Math.round(savingsAllocated * 0.4 * 100) / 100,   // 40% of savings
-      investments: Math.round(savingsAllocated * 0.4 * 100) / 100,     // 40% of savings
-      shortTermGoals: Math.round(savingsAllocated * 0.2 * 100) / 100,  // 20% of savings
+      emergencyFund: Math.round(savingsAllocated * 0.4 * 100) / 100,
+      investments: Math.round(savingsAllocated * 0.4 * 100) / 100,
+      shortTermGoals: Math.round(savingsAllocated * 0.2 * 100) / 100,
     };
 
-    // ── Recommendations ───────────────────────────────────────────
     const recommendations = [];
 
     if (comparison.needs.status === "over") {
@@ -251,7 +236,6 @@ export async function budgetPlannerTool({ userId, monthlyIncome, savingsGoal = 2
       message: `Build an emergency fund of $${(monthlyIncome * 3).toFixed(2)} (3 months of income) before investing.`,
     });
 
-    // ── Save Budget to MongoDB ────────────────────────────────────
     await Budget.findOneAndUpdate(
       { userId },
       {

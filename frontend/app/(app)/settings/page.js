@@ -107,7 +107,6 @@ export default function SettingsPage() {
           
         </div>
 
-        
       </form>
 {error   && <div className="bg-red-900/20 border border-red-500/20 rounded-xl px-4 py-3 text-sm text-red-400">{error}</div>}
         {success && <div className="bg-emerald-900/20 border border-emerald-500/20 rounded-xl px-4 py-3 text-sm text-emerald-400">✅ Profile updated successfully!</div>}

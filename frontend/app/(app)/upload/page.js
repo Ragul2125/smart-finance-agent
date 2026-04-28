@@ -39,7 +39,7 @@ export default function UploadPage() {
         <p className="text-sm text-[#7b82a8] mt-1">Upload your bank statement CSV to unlock AI-powered financial insights.</p>
       </div>
 
-      {/* Drop Zone */}
+      {}
       <div
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
@@ -71,7 +71,7 @@ export default function UploadPage() {
         )}
       </div>
 
-      {/* Format guide */}
+      {}
       <div className="card">
         <h3 className="text-sm font-semibold text-[#e8eaf6] mb-3">📋 Expected CSV Format</h3>
         <div className="bg-[#080b14] rounded-xl p-4 font-mono text-xs text-[#7b82a8] overflow-x-auto border border-[#1c2236]">

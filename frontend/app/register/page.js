@@ -75,7 +75,7 @@ export default function RegisterPage() {
               </div>
             ))}
 
-            {/* Risk Profile */}
+            {}
             <div>
               <label className="block text-xs font-medium text-[#7b82a8] uppercase tracking-wider mb-2">
                 Investment Risk Profile

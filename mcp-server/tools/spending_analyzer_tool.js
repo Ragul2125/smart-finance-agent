@@ -122,7 +122,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
   try {
     await connectDB();
 
-    // Fetch all debit transactions for the user
     const transactions = await Transaction.find({
       userId,
       type: "debit",
@@ -137,7 +136,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
 
     const totalExpenses = transactions.reduce((sum, t) => sum + t.amount, 0);
 
-    // ── 1. Category Breakdown ──────────────────────────────────────
     const categoryMap = {};
     transactions.forEach((t) => {
       if (!categoryMap[t.category]) {
@@ -163,14 +161,12 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       })
       .sort((a, b) => b.total - a.total);
 
-    // ── 2. Weekend vs Weekday Spending ────────────────────────────
     const weekendTxns = transactions.filter((t) => t.isWeekend);
     const weekdayTxns = transactions.filter((t) => !t.isWeekend);
 
     const weekendTotal = weekendTxns.reduce((sum, t) => sum + t.amount, 0);
     const weekdayTotal = weekdayTxns.reduce((sum, t) => sum + t.amount, 0);
 
-    // Normalize to per-day average (2 weekend days vs 5 weekday days per week)
     const weekendDays = weekendTxns.length > 0 ? [...new Set(weekendTxns.map((t) => t.date.toISOString().split("T")[0]))].length : 1;
     const weekdayDays = weekdayTxns.length > 0 ? [...new Set(weekdayTxns.map((t) => t.date.toISOString().split("T")[0]))].length : 1;
 
@@ -194,7 +190,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
           : "Your weekend and weekday spending are fairly balanced.",
     };
 
-    // ── 3. Monthly Trend ──────────────────────────────────────────
     const monthlyMap = {};
     transactions.forEach((t) => {
       if (!monthlyMap[t.month]) {
@@ -212,7 +207,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
         transactionCount: data.count,
       }));
 
-    // Calculate month-over-month change
     if (monthlyTrend.length >= 2) {
       for (let i = 1; i < monthlyTrend.length; i++) {
         const prev = monthlyTrend[i - 1].total;
@@ -222,7 +216,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       }
     }
 
-    // ── 4. Top Spending Days ──────────────────────────────────────
     const dayMap = {};
     transactions.forEach((t) => {
       const dateStr = t.date.toISOString().split("T")[0];
@@ -238,10 +231,8 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       .slice(0, 5)
       .map((d) => ({ ...d, total: Math.round(d.total * 100) / 100 }));
 
-    // ── 5. Behavioral Insights ────────────────────────────────────
     const behavioralInsights = [];
 
-    // Check for food overspending
     const foodCategory = categoryBreakdown.find((c) => c.category === "Food");
     if (foodCategory && foodCategory.percentage > 30) {
       behavioralInsights.push({
@@ -251,7 +242,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       });
     }
 
-    // Check for entertainment overspending
     const entertainmentCategory = categoryBreakdown.find((c) => c.category === "Entertainment");
     if (entertainmentCategory && entertainmentCategory.percentage > 15) {
       behavioralInsights.push({
@@ -261,7 +251,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       });
     }
 
-    // Check weekend spending
     if (weekendPremium > 50) {
       behavioralInsights.push({
         type: "danger",
@@ -270,7 +259,6 @@ export async function spendingAnalyzerTool({ userId, period = "monthly" }) {
       });
     }
 
-    // Check savings rate
     const incomeTransactions = await Transaction.find({ userId, type: "credit" });
     const totalIncome = incomeTransactions.reduce((sum, t) => sum + t.amount, 0);
     const savingsRate = totalIncome > 0 ? pct(totalIncome - totalExpenses, totalIncome) : 0;

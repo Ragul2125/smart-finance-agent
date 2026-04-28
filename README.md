@@ -19,6 +19,12 @@ MongoDB Atlas ◄──────────────── Tool Outputs
 MongoDB Atlas Vector Search (RAG)
 ```
 
+## 🏗️ Architecture Diagram
+
+
+![Smart Finance Agent Architecture](./architecture.png)
+
+
 ### MCP Flow Example
 When user asks: *"Where is my money leaking?"*
 
@@ -205,6 +211,8 @@ Visit [http://localhost:3000](http://localhost:3000)
 | `JWT_SECRET` | Secret for signing JWT tokens |
 | `PORT` | Backend port (default: 5000) |
 | `NEXT_PUBLIC_BACKEND_URL` | Backend URL for frontend |
+| `LANGCHAIN_TRACING_V2` | Set to 'true' to enable LangSmith tracing |
+| `LANGCHAIN_API_KEY` | Your LangSmith API Key for agent observability |
 
 ---
 
@@ -252,7 +260,7 @@ GET  /api/finance/chat-history  Get chat history
 
 2. **Retrieval** (every chat): User question → embedded with `text-embedding-004` → vector similarity search → top 5 relevant chunks retrieved
 
-3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini 1.5 Flash → personalized answer
+3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini 2.5 Flash → personalized answer
 
 ---
 
@@ -273,7 +281,7 @@ GET  /api/finance/chat-history  Get chat history
 - **Frontend**: Next.js 14, Tailwind CSS, Recharts
 - **Backend**: Node.js, Express.js
 - **MCP**: @modelcontextprotocol/sdk
-- **AI**: Google Gemini 1.5 Flash + text-embedding-004
+- **AI**: Google Gemini 2.5 Flash + text-embedding-004
 - **RAG**: LangChain JS
 - **Database**: MongoDB Atlas
 - **Vector DB**: MongoDB Atlas Vector Search

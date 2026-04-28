@@ -15,7 +15,6 @@ import { runFinanceAgentStream } from "../agent/financeAgent.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// ── MCP Client Setup ──────────────────────────────────────────────────────────
 
 let mcpClient = null;
 
@@ -45,14 +44,12 @@ async function callMCPTool(toolName, args) {
   const client = await getMCPClient();
   const result = await client.callTool({ name: toolName, arguments: args });
 
-  // MCP returns content array - extract the text
   const text = result.content?.[0]?.text;
   if (!text) throw new Error(`No response from tool: ${toolName}`);
 
   return JSON.parse(text);
 }
 
-// ── Controllers ───────────────────────────────────────────────────────────────
 
 /**
  * POST /api/finance/upload
@@ -67,7 +64,6 @@ export async function uploadTransactions(req, res) {
     const csvData = req.file.buffer.toString("utf-8");
     const userId = req.userId;
 
-    // Call MCP tool to parse and store transactions
     const result = await callMCPTool("transaction_reader_tool", {
       csvData,
       userId,
@@ -77,7 +73,6 @@ export async function uploadTransactions(req, res) {
       return res.status(400).json({ error: result.error });
     }
 
-    // Mark user as having uploaded data
     await mongoose.model("User").findByIdAndUpdate(userId, {
       hasUploadedData: true,
     });
@@ -185,18 +180,15 @@ export async function chat(req, res) {
       return res.status(400).json({ error: "Message is required." });
     }
 
-    // Determine which tools to call based on the user's message
     const toolOutputs = {};
     const lowerMessage = message.toLowerCase();
 
-    // Always retrieve RAG context
     const ragResult = await callMCPTool("rag_retriever_tool", {
       query: message,
       userId,
       topK: 4,
     });
 
-    // Call relevant tools based on message intent
     if (
       lowerMessage.includes("subscription") ||
       lowerMessage.includes("leak") ||
@@ -227,7 +219,7 @@ export async function chat(req, res) {
       lowerMessage.includes("allocat") ||
       lowerMessage.includes("plan")
     ) {
-      // Get user's income from profile
+      
       const user = await mongoose.model("User").findById(userId);
       if (user?.monthlyIncome > 0) {
         toolOutputs.budget = await callMCPTool("budget_planner_tool", {
@@ -257,7 +249,6 @@ export async function chat(req, res) {
       });
     }
 
-    // Final chat tool - combines everything into a natural response
     const chatResult = await callMCPTool("finance_chat_tool", {
       userId,
       userMessage: message,
@@ -280,7 +271,6 @@ export async function getDashboard(req, res) {
   try {
     const userId = req.userId;
 
-    // Run spending analysis and subscription detection in parallel
     const [spendingResult, subscriptionResult] = await Promise.all([
       callMCPTool("spending_analyzer_tool", { userId, period: "monthly" }),
       callMCPTool("subscription_detector_tool", { userId, months: 2 }),
@@ -403,19 +393,16 @@ export async function agentStream(req, res) {
     return res.status(400).json({ error: "Message is required." });
   }
 
-  // ── Set up SSE headers ──────────────────────────────────────────────────────
   res.setHeader("Content-Type",  "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection",    "keep-alive");
-  res.setHeader("X-Accel-Buffering", "no"); // Disable nginx buffering
+  res.setHeader("X-Accel-Buffering", "no"); 
   res.flushHeaders();
 
-  // Helper to send an SSE event
   function emit(data) {
     res.write(`data: ${JSON.stringify(data)}\n\n`);
   }
 
-  // Keep-alive ping every 15s so the connection doesn't time out
   const keepAlive = setInterval(() => res.write(": ping\n\n"), 15000);
 
   try {
@@ -423,13 +410,12 @@ export async function agentStream(req, res) {
 
     emit({ type: "start", message: "Agent is analyzing your question…" });
 
-    // Run agent with streaming callback
     await runFinanceAgentStream({
       userId,
       userMessage:   message,
       riskProfile:   user?.riskProfile   || "moderate",
       monthlyIncome: user?.monthlyIncome || 0,
-      onEvent: emit,   // ← pass the SSE emitter into the agent
+      onEvent: emit,   
     });
 
   } catch (error) {

@@ -13,7 +13,6 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import dotenv from "dotenv";
 
-// Import all 7 MCP tools
 import { transactionReaderTool } from "./tools/transaction_reader_tool.js";
 import { subscriptionDetectorTool } from "./tools/subscription_detector_tool.js";
 import { spendingAnalyzerTool } from "./tools/spending_analyzer_tool.js";
@@ -24,16 +23,13 @@ import { financeChatTool } from "./tools/finance_chat_tool.js";
 
 dotenv.config({ path: "../.env" });
 
-// Create the MCP server instance
 const server = new McpServer({
   name: "smart-finance-agent",
   version: "1.0.0",
 });
 
-// ============================================================
-// TOOL 1: transaction_reader_tool
-// Purpose: Read CSV transactions and store in MongoDB
-// ============================================================
+
+
 server.tool(
   "transaction_reader_tool",
   "Read uploaded CSV transactions, parse them, and store in MongoDB. Returns parsed transaction data with categories and totals.",
@@ -49,10 +45,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 2: subscription_detector_tool
-// Purpose: Detect recurring subscription payments (leaks)
-// ============================================================
+
+
 server.tool(
   "subscription_detector_tool",
   "Analyze transactions to detect recurring subscription payments like Netflix, Spotify, Amazon Prime. Returns a leak report with monthly cost and cancellation recommendations.",
@@ -72,10 +66,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 3: spending_analyzer_tool
-// Purpose: Analyze spending patterns and behavior
-// ============================================================
+
+
 server.tool(
   "spending_analyzer_tool",
   "Analyze user spending patterns across categories (food, shopping, entertainment). Identifies overspending areas, weekend spending spikes, and behavioral insights.",
@@ -95,10 +87,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 4: budget_planner_tool
-// Purpose: Generate a personalized monthly budget
-// ============================================================
+
+
 server.tool(
   "budget_planner_tool",
   "Generate a personalized monthly budget using the 50/30/20 rule based on user income and spending history. Returns budget allocations for needs, wants, and savings.",
@@ -124,10 +114,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 5: investment_advisor_tool
-// Purpose: Suggest investments based on risk profile
-// ============================================================
+
+
 server.tool(
   "investment_advisor_tool",
   "Suggest personalized investment options (SIP, FD, Index Funds, ELSS) based on user risk profile, available savings, and financial goals.",
@@ -162,10 +150,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 6: rag_retriever_tool
-// Purpose: Retrieve relevant finance docs using Vector Search
-// ============================================================
+
+
 server.tool(
   "rag_retriever_tool",
   "Retrieve relevant financial knowledge from MongoDB Atlas Vector Search. Searches through budgeting guides, SIP docs, tax saving tips, and user transaction summaries to find the most relevant context.",
@@ -189,10 +175,8 @@ server.tool(
   }
 );
 
-// ============================================================
-// TOOL 7: finance_chat_tool
-// Purpose: Combine all tool outputs and answer user naturally
-// ============================================================
+
+
 server.tool(
   "finance_chat_tool",
   "The main conversational tool. Combines outputs from other tools and generates a natural, personalized financial response. This is the final tool called to produce the user-facing answer.",
@@ -226,8 +210,7 @@ server.tool(
   }
 );
 
-// Start the MCP server using stdio transport
-// This allows the backend to communicate with MCP via stdin/stdout
+
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);

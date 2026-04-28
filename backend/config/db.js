@@ -8,7 +8,7 @@ import mongoose from "mongoose";
 export async function connectDB() {
   try {
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      // These options ensure stable connection in production
+      
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,
     });
@@ -20,7 +20,6 @@ export async function connectDB() {
   }
 }
 
-// Handle connection events
 mongoose.connection.on("disconnected", () => {
   console.warn("⚠️  MongoDB disconnected. Attempting to reconnect...");
 });

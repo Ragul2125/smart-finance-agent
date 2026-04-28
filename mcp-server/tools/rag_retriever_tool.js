@@ -27,7 +27,6 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "../.env" });
 
-// Knowledge vector schema - stores embedded document chunks
 const knowledgeVectorSchema = new mongoose.Schema({
   content: { type: String, required: true },
   embedding: { type: [Number], required: true },
@@ -58,7 +57,7 @@ async function connectDB() {
 async function generateEmbedding(text) {
   const embeddings = new GoogleGenerativeAIEmbeddings({
     apiKey: process.env.GEMINI_API_KEY,
-    modelName: "text-embedding-004", // 768 dimensions
+    modelName: "text-embedding-004", 
   });
 
   const embedding = await embeddings.embedQuery(text);
@@ -76,16 +75,16 @@ async function generateEmbedding(text) {
  * Similarity: "cosine"
  */
 async function vectorSearch(queryEmbedding, topK, userId) {
-  // Build the vector search pipeline
+  
   const pipeline = [
     {
       $vectorSearch: {
-        index: "vector_index",           // Name of your Atlas Vector Search index
-        path: "embedding",               // Field containing the vector
-        queryVector: queryEmbedding,     // The query embedding
-        numCandidates: topK * 10,        // Candidates to consider (10x topK for accuracy)
-        limit: topK,                     // Final results to return
-        // Optional: filter to include user-specific docs + general docs
+        index: "vector_index",           
+        path: "embedding",               
+        queryVector: queryEmbedding,     
+        numCandidates: topK * 10,        
+        limit: topK,                     
+        
         filter: userId
           ? {
               $or: [
@@ -97,7 +96,7 @@ async function vectorSearch(queryEmbedding, topK, userId) {
       },
     },
     {
-      // Add similarity score to results
+      
       $project: {
         content: 1,
         metadata: 1,
@@ -138,7 +137,7 @@ async function textSearchFallback(query, topK, userId) {
   return results.map((r) => ({
     content: r.content,
     metadata: r.metadata,
-    score: 0.5, // Placeholder score for text search
+    score: 0.5, 
   }));
 }
 
@@ -149,7 +148,6 @@ export async function ragRetrieverTool({ query, userId, topK = 5 }) {
   try {
     await connectDB();
 
-    // Check if we have any documents in the knowledge base
     const docCount = await KnowledgeVector.countDocuments();
 
     if (docCount === 0) {
@@ -164,11 +162,11 @@ export async function ragRetrieverTool({ query, userId, topK = 5 }) {
     let retrievedChunks = [];
 
     try {
-      // Try vector search first (requires Atlas Vector Search index)
+      
       const queryEmbedding = await generateEmbedding(query);
       retrievedChunks = await vectorSearch(queryEmbedding, topK, userId);
     } catch (vectorError) {
-      // If vector search fails (e.g., index not set up), fall back to text search
+      
       console.error("Vector search failed, using text fallback:", vectorError.message);
       retrievedChunks = await textSearchFallback(query, topK, userId);
     }
@@ -182,7 +180,6 @@ export async function ragRetrieverTool({ query, userId, topK = 5 }) {
       };
     }
 
-    // Format retrieved chunks
     const formattedChunks = retrievedChunks.map((chunk, index) => ({
       rank: index + 1,
       content: chunk.content,
@@ -191,7 +188,6 @@ export async function ragRetrieverTool({ query, userId, topK = 5 }) {
       similarityScore: Math.round((chunk.score || 0) * 100) / 100,
     }));
 
-    // Build combined context string for LLM
     const context = formattedChunks
       .map(
         (chunk) =>
@@ -204,7 +200,7 @@ export async function ragRetrieverTool({ query, userId, topK = 5 }) {
       query,
       totalChunksFound: formattedChunks.length,
       chunks: formattedChunks,
-      context, // This is what gets passed to the LLM
+      context, 
       sources: [...new Set(formattedChunks.map((c) => c.source))],
     };
   } catch (error) {

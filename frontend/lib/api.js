@@ -33,7 +33,6 @@ async function request(endpoint, options = {}) {
   return data;
 }
 
-// ── Auth ──────────────────────────────────────────────────────────────────────
 export const api = {
   auth: {
     register: (body) => request("/api/auth/register", { method: "POST", body: JSON.stringify(body) }),
@@ -43,7 +42,7 @@ export const api = {
   },
 
   finance: {
-    // Upload CSV file
+    
     upload: (file) => {
       const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
       const formData = new FormData();
@@ -63,12 +62,10 @@ export const api = {
     chat: (body) => request("/api/finance/chat", { method: "POST", body: JSON.stringify(body) }),
     agent: (body) => request("/api/finance/agent", { method: "POST", body: JSON.stringify(body) }),
 
-    // SSE streaming — returns an EventSource for real-time agent events
     agentStream: (message) => {
       const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
       const url = `${BASE_URL}/api/finance/agent/stream?message=${encodeURIComponent(message)}`;
-      // We can't set headers on EventSource, so we pass token as query param
-      // The backend reads it from query if Authorization header is missing
+
       return new EventSource(`${url}&token=${token}`);
     },
     transactions: (params = {}) => {
@@ -79,7 +76,6 @@ export const api = {
   },
 };
 
-// ── Auth helpers ──────────────────────────────────────────────────────────────
 export function saveToken(token) {
   if (typeof window !== "undefined") localStorage.setItem("token", token);
 }

@@ -1,0 +1,25 @@
+{"level":"info","message":"🚀 Smart Finance Backend running on http://localhost:5000","service":"smart-finance-api","timestamp":"2026-04-28 20:01:05"}
+{"level":"info","message":"📊 Health check: http://localhost:5000/health","service":"smart-finance-api","timestamp":"2026-04-28 20:01:05"}
+{"level":"info","message":"🔐 Auth API:     http://localhost:5000/api/auth","service":"smart-finance-api","timestamp":"2026-04-28 20:01:05"}
+{"level":"info","message":"💰 Finance API:  http://localhost:5000/api/finance","service":"smart-finance-api","timestamp":"2026-04-28 20:01:05"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"f1e3f351-911e-4e26-b338-ab5ce115efaf","service":"smart-finance-api","timestamp":"2026-04-28 20:11:58"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"0d8c754d-c8a6-4a01-99ee-d2ad29e128ac","service":"smart-finance-api","timestamp":"2026-04-28 20:11:58"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"bd76bd7d-56cf-4db3-942b-dacd03dfc26b","service":"smart-finance-api","timestamp":"2026-04-28 20:11:58"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"0aae6fd8-f6df-4568-be8c-12ea39d3f2c7","service":"smart-finance-api","timestamp":"2026-04-28 20:12:10"}
+{"level":"info","message":"Incoming Request: GET /api/finance/agent/stream","reqId":"7af2f365-d93a-4236-b107-876b08d95728","service":"smart-finance-api","timestamp":"2026-04-28 20:12:27"}
+{"level":"info","message":"🚀 Smart Finance Backend running on http://localhost:5000","service":"smart-finance-api","timestamp":"2026-04-28 20:13:06"}
+{"level":"info","message":"📊 Health check: http://localhost:5000/health","service":"smart-finance-api","timestamp":"2026-04-28 20:13:06"}
+{"level":"info","message":"🔐 Auth API:     http://localhost:5000/api/auth","service":"smart-finance-api","timestamp":"2026-04-28 20:13:06"}
+{"level":"info","message":"💰 Finance API:  http://localhost:5000/api/finance","service":"smart-finance-api","timestamp":"2026-04-28 20:13:06"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/auth/me","reqId":"73a91f4a-6769-4595-8b5e-b190eca51dfa","service":"smart-finance-api","timestamp":"2026-04-28 20:17:30"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/auth/me","reqId":"d6305e1d-3b34-495a-ac9c-63474af1b7b9","service":"smart-finance-api","timestamp":"2026-04-28 20:17:30"}
+{"level":"info","message":"Incoming Request: GET /api/auth/me","reqId":"32cea324-6981-403e-9878-e059a0f9947d","service":"smart-finance-api","timestamp":"2026-04-28 20:17:30"}
+{"level":"info","message":"Incoming Request: GET /api/auth/me","reqId":"d6341470-5262-4919-b594-032fa8fc4630","service":"smart-finance-api","timestamp":"2026-04-28 20:17:30"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"1c81a568-8dd6-4077-a1e4-e0c240ccc7c5","service":"smart-finance-api","timestamp":"2026-04-28 20:17:34"}
+{"level":"info","message":"Incoming Request: OPTIONS /api/finance/dashboard","reqId":"19c348d3-df76-45c3-90e5-b31ed5de0180","service":"smart-finance-api","timestamp":"2026-04-28 20:17:34"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"71ad6d58-f2e2-4ceb-96b9-03528901f75b","service":"smart-finance-api","timestamp":"2026-04-28 20:17:34"}
+{"level":"info","message":"Incoming Request: GET /api/finance/dashboard","reqId":"c283aaec-1767-4441-a8a9-c9a21b86c54c","service":"smart-finance-api","timestamp":"2026-04-28 20:17:39"}
+{"level":"info","message":"🚀 Smart Finance Backend running on http://localhost:5000","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
+{"level":"info","message":"📊 Health check: http://localhost:5000/health","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
+{"level":"info","message":"🔐 Auth API:     http://localhost:5000/api/auth","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}
+{"level":"info","message":"💰 Finance API:  http://localhost:5000/api/finance","service":"smart-finance-api","timestamp":"2026-04-28 20:17:55"}

@@ -16,7 +16,7 @@ export default function StatCard({ title, value, subtitle, icon, trend, color = 
       className={`card border ${c.border} relative overflow-hidden`}
       style={{ boxShadow: `0 0 0 1px ${c.glow}, 0 4px 24px rgba(0,0,0,0.4)` }}
     >
-      {/* Glow blob */}
+      {}
       <div className={`absolute top-0 right-0 w-28 h-28 ${c.bg} rounded-full -translate-y-10 translate-x-10 blur-2xl pointer-events-none`} />
 
       <div className="relative">

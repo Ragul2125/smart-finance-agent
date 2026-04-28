@@ -68,17 +68,17 @@ export default function InsightsPage() {
         <p className="text-sm text-[#7b82a8] mt-0.5">Deep analysis of your spending behavior</p>
       </div>
 
-      {/* Tabs */}
+      {}
       <div className="flex gap-2">
         <Tab label="💸 Spending"      active={tab === "spending"}      onClick={() => setTab("spending")} />
         <Tab label="🔔 Subscriptions" active={tab === "subscriptions"} onClick={() => setTab("subscriptions")} />
         <Tab label="📅 Monthly Trend" active={tab === "monthly"}       onClick={() => setTab("monthly")} />
       </div>
 
-      {/* ── SPENDING ── */}
+      {}
       {tab === "spending" && (
         <div className="space-y-6">
-          {/* Summary row */}
+          {}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { label: "Total Expenses",  value: formatCurrency(spending.summary.totalExpenses), color: "text-red-400"    },
@@ -93,7 +93,7 @@ export default function InsightsPage() {
             ))}
           </div>
 
-          {/* Category bar chart */}
+          {}
           <div className="card">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-5">Spending by Category</h2>
             <ResponsiveContainer width="100%" height={240}>
@@ -107,7 +107,7 @@ export default function InsightsPage() {
             </ResponsiveContainer>
           </div>
 
-          {/* Weekend vs Weekday */}
+          {}
           <div className="card">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-4">🗓️ Weekend vs Weekday</h2>
             <div className="grid grid-cols-2 gap-4 mb-4">
@@ -131,7 +131,7 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          {/* Behavioral Insights */}
+          {}
           <div className="card">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-4">🤖 Behavioral Insights</h2>
             <div className="space-y-3">
@@ -152,7 +152,7 @@ export default function InsightsPage() {
             </div>
           </div>
 
-          {/* Category table */}
+          {}
           <div className="card">
             <h2 className="text-sm font-semibold text-[#e8eaf6] uppercase tracking-wider mb-4">Category Breakdown</h2>
             <div className="overflow-x-auto">
@@ -192,7 +192,7 @@ export default function InsightsPage() {
         </div>
       )}
 
-      {/* ── SUBSCRIPTIONS ── */}
+      {}
       {tab === "subscriptions" && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
@@ -242,7 +242,7 @@ export default function InsightsPage() {
         </div>
       )}
 
-      {/* ── MONTHLY TREND ── */}
+      {}
       {tab === "monthly" && (
         <div className="space-y-6">
           <div className="card">
