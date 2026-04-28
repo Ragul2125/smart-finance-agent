@@ -248,11 +248,11 @@ GET  /api/finance/chat-history  Get chat history
 
 ## 🧠 How RAG Works
 
-1. **Ingestion** (one-time): Finance docs are split into chunks → embedded with OpenAI → stored in MongoDB Atlas Vector Search
+1. **Ingestion** (one-time): Finance docs are split into chunks → embedded with Gemini → stored in MongoDB Atlas Vector Search
 
 2. **Retrieval** (every chat): User question → embedded → vector similarity search → top 5 relevant chunks retrieved
 
-3. **Generation**: Retrieved chunks + user's transaction data → passed to GPT-4o-mini → personalized answer
+3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini → personalized answer
 
 ---
 
@@ -278,24 +278,6 @@ GET  /api/finance/chat-history  Get chat history
 - **Database**: MongoDB Atlas
 - **Vector DB**: MongoDB Atlas Vector Search
 - **Auth**: JWT + bcrypt
-
----
-
-## 🚀 Production Deployment
-
-### Backend (Railway / Render)
-```bash
-# Set environment variables in your hosting platform
-# Deploy backend/ directory
-# Run: node server.js
-```
-
-### Frontend (Vercel)
-```bash
-# Connect your GitHub repo to Vercel
-# Set NEXT_PUBLIC_BACKEND_URL to your backend URL
-# Deploy frontend/ directory
-```
 
 ---
 
