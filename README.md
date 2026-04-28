@@ -248,11 +248,11 @@ GET  /api/finance/chat-history  Get chat history
 
 ## 🧠 How RAG Works
 
-1. **Ingestion** (one-time): Finance docs are split into chunks → embedded with Gemini → stored in MongoDB Atlas Vector Search
+1. **Ingestion** (one-time): Finance docs are split into chunks → embedded using Google's `text-embedding-004` model → stored in MongoDB Atlas Vector Search
 
-2. **Retrieval** (every chat): User question → embedded → vector similarity search → top 5 relevant chunks retrieved
+2. **Retrieval** (every chat): User question → embedded with `text-embedding-004` → vector similarity search → top 5 relevant chunks retrieved
 
-3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini → personalized answer
+3. **Generation**: Retrieved chunks + user's transaction data → passed to Gemini 1.5 Flash → personalized answer
 
 ---
 
