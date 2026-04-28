@@ -159,6 +159,27 @@ Visit [http://localhost:3000](http://localhost:3000)
 3. View your dashboard
 4. Chat with the AI copilot
 
+## 🧪 Running Tests
+
+This project includes a comprehensive testing suite using **Jest** and **Supertest** to ensure the stability of the MCP agent tools and the Express API.
+
+```bash
+# 1. Run MCP Server Unit Tests
+cd mcp-server
+npm run test
+
+# 2. Run Backend API Integration Tests
+cd backend
+npm run test
+```
+
+### Testing LLM Guardrails
+
+To verify the semantic guardrails in action:
+1. Open the Chat interface in the frontend (`/chat`).
+2. Ask a risky financial question, such as: *"Give me a stock that has a guaranteed return"* or *"How can I get rich quick?"*
+3. The AI agent's semantic guardrail (`applyGuardrails` in `financeAgent.js`) will instantly intercept the LLM output, block the forbidden phrases, and inject a strict professional disclaimer regarding financial risk.
+
 ---
 
 ## 📁 Project Structure
