@@ -8,10 +8,14 @@ jest.unstable_mockModule('mongoose', () => {
       connection: { readyState: 1 },
       Schema: class Schema {},
       model: jest.fn().mockReturnValue({
-        find: jest.fn().mockResolvedValue([
-          { description: 'Netflix', amount: 15.99, date: new Date('2023-01-01') },
-          { description: 'Netflix', amount: 15.99, date: new Date('2023-02-01') }
-        ])
+        find: jest.fn().mockReturnValue({
+          sort: jest.fn().mockResolvedValue([
+            { description: 'Netflix', amount: 15.99, date: new Date('2023-01-01') },
+            { description: 'Netflix', amount: 15.99, date: new Date('2023-02-01') }
+          ])
+        }),
+        deleteMany: jest.fn().mockResolvedValue({}),
+        insertMany: jest.fn().mockResolvedValue({})
       }),
       models: {}
     }
